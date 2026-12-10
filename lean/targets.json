@@ -9,5 +9,38 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042451-F51E-FiniteFockBeamSplitterExtremality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $|\\psi\\rangle$ and $|\\phi\\rangle$ be any two normalized pure states of a single bosonic mode with finite Fock support. Mix them on a balanced beam splitter of transmissivity $1/2$ and discard the second output mode. Is the reduced state\n$$\n\\sigma(\\psi,\\phi)=\\operatorname{Tr}_2\\!\\left[\n  U_{1/2}\\bigl(|\\psi\\rangle\\!\\langle\\psi|\\otimes|\\phi\\rangle\\!\\langle\\phi|\\bigr)U_{1/2}^{\\dagger}\n\\right]\n$$\nan extreme point of the convex set of single-mode density operators whose Wigner functions are everywhere non-negative?",
+          "title": "Extremality of balanced beam-splitter states from finite Fock support",
+          "value": "The question asks whether the Fock-basis result extends to arbitrary finite superpositions, delimiting which balanced beam-splitter outputs can be used to construct extreme Wigner-positive states."
+        },
+        "zh": {
+          "statement": "任取单个玻色模式中两个归一化且具有有限 Fock 支撑的纯态 $|\\psi\\rangle$ 和 $|\\phi\\rangle$。用透射率为 $1/2$ 的平衡分束器混合这两个纯态，再对第二输出模式取偏迹。所得约化态\n$$\n\\sigma(\\psi,\\phi)=\\operatorname{Tr}_2\\!\\left[\n  U_{1/2}\\bigl(|\\psi\\rangle\\!\\langle\\psi|\\otimes|\\phi\\rangle\\!\\langle\\phi|\\bigr)U_{1/2}^{\\dagger}\n\\right]\n$$\n是否总是单模 Wigner 函数处处非负的密度算子所构成凸集的极端点？",
+          "title": "有限 Fock 支撑的纯态经平衡分束后的极端性",
+          "value": "这一问题检验 Fock 基向量的极端性结论能否推广到任意有限叠加态，从而确定哪些平衡分束输出可用来构造极端 Wigner 非负态。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zacharie Van Herstraeten",
+          "Jack Davis",
+          "Nuno C. Dias",
+          "João N. Prata",
+          "Nicolas J. Cerf",
+          "Ulysse Chabaud"
+        ],
+        "locator": "arXiv:2512.14831v3, §6, printed and PDF p. 15, right column, the paragraph beginning “Our findings reveal” and the sentence posing the open problem. Definitions 1 and 2 on p. 4, Lemma 2 and Eq. (9) on p. 5, and Eq. (48) on p. 18 specify the output, extremality and Wigner kernel.",
+        "path": "README.md",
+        "prior_credit": "The six authors pose the finite-Fock question in §6. Their Theorem 4 proves extremality for pairs of Fock basis vectors, and §6 gives a squeezed-vacuum example when the finite-support assumption is dropped. TrureTuring refutes the finite-Fock universal claim in its fixed result declaration using two normalized superpositions of levels 0 and 2.",
+        "revision": "9ff52eb41ee8c3eec0cf6845a4f73e058615eac9",
+        "sha256": "a02b7bfed92dad315e7b65ef13e683aadceb8b4b1a644d3327bd8f636ef2fa65"
+      },
+      "state": "preparing",
+      "target_digest": "08706a62b4ca93efcb00e975d2abff235e7671d6cc0884ec4a65ca0c79d50329"
+    }
+  }
 }
