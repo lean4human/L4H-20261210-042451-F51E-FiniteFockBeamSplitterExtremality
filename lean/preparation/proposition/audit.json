@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The cutoff N = 0 admits the vacuum pair. Shorter supports and different input cutoffs are covered by zero padding to a common cutoff.",
+      "clause": "finite-pure-inputs",
+      "conclusion": "For each admissible pair the proposition asserts extremality of the reduced balanced output in the Wigner-positive density set.",
+      "definitions": "Zero extension of each finite coefficient vector represents a pure ket in the one-mode Fock basis. Each normalized ket induces a rank-one density.",
+      "dependencies": "Table 1 explains finite Fock support. Section 6 supplies the arbitrary finite pure input domain, and normalization makes each input a density.",
+      "hypotheses": "The two antecedents independently set each sum of squared complex moduli equal to one. The vectors can be arbitrary finite superpositions.",
+      "nonvacuity": "The normalized vacuum is available at each cutoff, as are coordinate vectors and their normalized superpositions.",
+      "quantifiers": "Every natural cutoff N and every ordered pair of complex vectors in Fin (N + 1) are bound universally.",
+      "scope_and_credit": "The six authors ask the universal finite pure input question in Section 6. Their Theorem 4 proves the special case of two Fock basis inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The nonzero expansion terms obey p + q = m + n ≤ 2N. Thus entries with q above 2N vanish, and the vacuum calculation keeps only q = 0.",
+      "clause": "balanced-output",
+      "conclusion": "The resulting matrix is the partial trace of the output rank-one density over the second mode, exactly as in the frozen display.",
+      "definitions": "The binomial expansion applies the balanced splitter to the tensor-product input. The matrix sums the product of two joint amplitudes sharing q, conjugating the second.",
+      "dependencies": "Definition 1 and the unitary before Eq. (7) specify the reduced balanced output. Second-mode parity reverses the rotation and its output conjugation cancels under the partial trace.",
+      "hypotheses": "The splitter has transmissivity one half. The two inputs are independently normalized pure kets and their combined Fock occupation is conserved.",
+      "nonvacuity": "For vacuum at both inputs the only joint amplitude is one at (0,0). The partial trace is the one-entry vacuum density at cutoff zero.",
+      "quantifiers": "For each admissible pair the matrix indices run over Fin (2 * N + 1), with the second-mode occupation q summed over the naturals.",
+      "scope_and_credit": "Input parity is a bijection on the normalized vectors at every cutoff. The Lean sign convention therefore represents the paper’s same universal claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices give the unit factorial ratio and zero power. The vacuum transition yields the strictly positive Gaussian 2 exp(−2|α|²)/π.",
+      "clause": "fock-wigner-kernel",
+      "conclusion": "The double sum weights the Wigner transform of |m⟩⟨n| by Aₘₙ, retaining the order of both matrix indices from Eq. (12).",
+      "definitions": "For m ≤ n the Laguerre degree is m and its parameter is n − m. The coefficient includes (−1)ᵐ and the square root of m!/n! with the paper’s Gaussian factor.",
+      "dependencies": "Eq. (12) defines the matrix expansion and Appendix A.1 Eq. (48) specifies the Fock transition kernel and index reversal rule.",
+      "hypotheses": "The formula uses the grouped power (2α) to the exponent n − m for m ≤ n. The lower branch conjugates the reversed transition kernel.",
+      "nonvacuity": "The finite Laguerre sum defines every kernel value, including at α = 0. For Hermitian matrices the conjugate off-diagonal terms pair into real contributions.",
+      "quantifiers": "Both matrix indices range over levels 0 through K and the Wigner value is defined at each complex phase-space point.",
+      "scope_and_credit": "Lean uses the paper’s Wigner convention and expresses the sum in the complex field, with real values on the Hermitian matrices tested here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison permits zeros of the Wigner function and the density need only be positive semidefinite, allowing singular matrices.",
+      "clause": "wigner-positive-density",
+      "conclusion": "The allowed endpoints are exactly the Wigner-positive density operators supported on the designated levels.",
+      "definitions": "The finite Wigner-positive state set consists of positive semidefinite matrices of trace one with everywhere nonnegative Wigner function.",
+      "dependencies": "Section 2.1 and Table 1 specify the trace and positivity conditions. Kernel linearity gives the linear Wigner inequality over a convex set.",
+      "hypotheses": "Positive semidefiniteness entails Hermiticity, so the resulting Wigner value is real. The scoped complex order tests nonnegativity of that real value.",
+      "nonvacuity": "The vacuum projector at each cutoff is PSD, has trace one and a strictly positive Wigner Gaussian, hence the domain is inhabited.",
+      "quantifiers": "At any K the predicate ranges over all square matrices on K + 1 levels and universally tests complex α.",
+      "scope_and_credit": "The PSD requirement identifies the paper’s Wigner-positive density states. The paper separately studies Wigner-positive quasi-states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal endpoints are permitted. Substituting both endpoints equal to the output proves the reverse direction of the paper’s midpoint equivalence.",
+      "clause": "midpoint-extremality",
+      "conclusion": "Every admissible midpoint representation is trivial, which together with membership gives exactly Definition 2.",
+      "definitions": "The midpoint uses the real scalar one half on the sum. Both equality conclusions assert that each endpoint is equal to the output.",
+      "dependencies": "Definition 2 uses midpoint decompositions. The whole Wigner-positive density set is the convex set named in the frozen original statement.",
+      "hypotheses": "Both endpoints must satisfy the density and Wigner conditions and their midpoint must be the output. Convexity follows from these linear and PSD conditions.",
+      "nonvacuity": "Each member has its self-pair as an admissible decomposition, and cutoff zero has precisely the vacuum as its unit-trace PSD matrix.",
+      "quantifiers": "The tested output must itself be a member. The predicate quantifies over every ordered pair of endpoints from the same Wigner-positive state set.",
+      "scope_and_credit": "The source midpoint definition and the Lean predicate test the same extreme-point condition on the supported face of the density set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support argument also applies when the output occupies strictly fewer levels than allowed, including the rank-one vacuum output.",
+      "clause": "finite-to-full-scope",
+      "conclusion": "Lemma 2 gives extremality in the full set from extremality on the supported face. Restricting the full-set endpoint quantifiers gives the converse.",
+      "definitions": "Zero extension identifies the finite matrices with the trace-class operators supported by the projector onto levels zero through 2N.",
+      "dependencies": "Lemma 2, Eq. (9) and Appendix B justify the support reduction. Lemma 1 on convex subsets supplies the reverse implication for a supported state.",
+      "hypotheses": "Number conservation gives the output support bound. Positive endpoint densities average to a state with zero weight outside that projector, forcing each endpoint to have zero weight there.",
+      "nonvacuity": "The supported density sets embed into the full set and contain the vacuum, whose Wigner function agrees under zero extension.",
+      "quantifiers": "The target tests all endpoints on the finite output subspace. Every full-set midpoint decomposition of that output also has both endpoints in this subspace.",
+      "scope_and_credit": "The paper makes the full-set question in Section 6 and mentions it again in Section 3.1.2. Its unbounded squeezed-vacuum example has different input hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0e336a0dd33edc14018c9e8bc02f5987c46a33dd8ebbd524e9c1acd2275c4730",
+  "repository": "lean4human/L4H-20261210-042451-F51E-FiniteFockBeamSplitterExtremality",
+  "reviewer_operation": "site-review-c_v9QokVMAJLyv_rp7Fz8UzdydAkxORiWLnl-CULAZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 6 of arXiv:2512.14831v3 asks whether the balanced output from every pair of finite Fock-supported pure kets is extreme in the full set of Wigner-positive density operators. The six anchored clauses cover both normalized input vectors, the balanced unitary and second-mode partial trace of Definition 1, the Wigner expansion of Eqs. (12) and (48), the density conditions, the midpoint criterion of Definition 2, and the finite support reduction of Lemma 2 and Eq. (9). Number conservation bounds the output and second-mode parity explains the angle convention. Theorem 4 proves the two Fock basis input case. Section 6 gives a squeezed-vacuum example after dropping finite support. The pinned TrureTuring statement refutes the full finite-input proposition.",
+  "source_digest": "a02b7bfed92dad315e7b65ef13e683aadceb8b4b1a644d3327bd8f636ef2fa65",
+  "target_id": "proposition"
+}

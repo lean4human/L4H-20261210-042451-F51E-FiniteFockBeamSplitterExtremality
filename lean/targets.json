@@ -24,6 +24,30 @@
           "value": "这一问题检验 Fock 基向量的极端性结论能否推广到任意有限叠加态，从而确定哪些平衡分束输出可用来构造极端 Wigner 非负态。"
         }
       },
+      "review": {
+        "boundary_cases": "The vacuum is allowed at N = 0 and shorter supports may be zero padded. Wigner zeros and singular PSD matrices are allowed. Second-mode occupations above 2N have vanishing amplitudes.",
+        "correspondence": {
+          "conclusion": "The positive universal target asserts that each reduced output is a Wigner-positive density with only trivial midpoint decompositions in the full Wigner-positive density set.",
+          "correspondence": "Number conservation bounds the output by 2N. Lemma 2 and Eq. (9) reduce full-set extremality to extremality there. Second-mode parity reverses the angle and acts bijectively on the admissible input pairs.",
+          "definitions": "Definition 1 specifies the balanced beam splitter and second-mode partial trace. Definition 2 supplies midpoint extremality. Eqs. (12) and (48) give the Wigner matrix expansion and kernels.",
+          "hypotheses": "The inputs are independently normalized at a common natural cutoff. Endpoints are trace-one PSD matrices whose Wigner functions are nonnegative at every complex phase-space point.",
+          "reviewer": "site-review-c_v9QokVMAJLyv_rp7Fz8UzdydAkxORiWLnl-CULAZM",
+          "scope": "Theorem 4 proves the two Fock basis input case. The squeezed-vacuum observation removes the finite-support condition. The fixed TrureTuring theorem refutes the universal finite-input statement.",
+          "source_statement": "Section 6, PDF page 15, asks whether every balanced beam-splitter output from two finite Fock-supported pure kets is an extreme Wigner-positive state. Section 3.1.2, page 7, also asks about the full-set case."
+        },
+        "dependencies": "The correspondence uses Table 1, Definitions 1 and 2, Lemmas 1 and 2, Eqs. (9), (12) and (48), and the balanced Fock binomial expansion. The target uses Mathlib for the finite encoding.",
+        "domains": "Natural cutoffs, complex input vectors on Fin (N + 1), one surviving bosonic mode and arbitrary complex phase-space points. Endpoints and outputs are represented on Fin (2 * N + 1).",
+        "evidence": {
+          "audit_sha256": "c8122c73c3e6472db4170f1599d26c3e4f4aa4d4e160a7b3f84b616c0866df8a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0e336a0dd33edc14018c9e8bc02f5987c46a33dd8ebbd524e9c1acd2275c4730"
+        },
+        "nonvacuity": "Every input space contains the normalized vacuum and each supported Wigner-positive set contains the vacuum projector. A member always has its self-pair midpoint representation.",
+        "preparer": "site-publication-9ff52eb41ee8c3eec0cf6845a4f73e058615eac9",
+        "reviewer": "site-review-c_v9QokVMAJLyv_rp7Fz8UzdydAkxORiWLnl-CULAZM",
+        "source_sha256": "a02b7bfed92dad315e7b65ef13e683aadceb8b4b1a644d3327bd8f636ef2fa65",
+        "target_digest": "08706a62b4ca93efcb00e975d2abff235e7671d6cc0884ec4a65ca0c79d50329"
+      },
       "source": {
         "authors": [
           "Zacharie Van Herstraeten",
@@ -39,7 +63,7 @@
         "revision": "9ff52eb41ee8c3eec0cf6845a4f73e058615eac9",
         "sha256": "a02b7bfed92dad315e7b65ef13e683aadceb8b4b1a644d3327bd8f636ef2fa65"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "08706a62b4ca93efcb00e975d2abff235e7671d6cc0884ec4a65ca0c79d50329"
     }
   }
