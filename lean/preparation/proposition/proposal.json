@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $|\\psi\\rangle$ and $|\\phi\\rangle$ be any two normalized pure states of a single bosonic mode with finite Fock support.",
+      "id": "finite-pure-inputs",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ φ : Fin (N + 1) → ℂ),\n    (∑ i, ‖ψ i‖ ^ 2) = 1 → (∑ i, ‖φ i‖ ^ 2) = 1 →\n    FockBeamSplitterTarget.isExtreme (2 * N) (FockBeamSplitterTarget.state ψ φ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Mix them on a balanced beam splitter of transmissivity $1/2$ and discard the second output mode. Is the reduced state\n$$\n\\sigma(\\psi,\\phi)=\\operatorname{Tr}_2\\!\\left[\n  U_{1/2}\\bigl(|\\psi\\rangle\\!\\langle\\psi|\\otimes|\\phi\\rangle\\!\\langle\\phi|\\bigr)U_{1/2}^{\\dagger}\n\\right]\n$$",
+      "id": "balanced-output",
+      "lean_fragment": "noncomputable def FockBeamSplitterTarget.fockAmplitude (m n p q : ℕ) : ℂ :=\n  let t := Real.sqrt (1 / 2)\n  let r := Real.sqrt (1 / 2)\n  ∑ i : Fin (m + 1), ∑ j : Fin (n + 1),\n    (((m.choose i : ℝ) * (n.choose j : ℝ) * t ^ (i : ℕ) * r ^ (m - i) *\n        (-r) ^ (j : ℕ) * t ^ (n - j) *\n        Real.sqrt ((i + j : ℕ).factorial : ℝ) *\n        Real.sqrt ((m - i + (n - j) : ℕ).factorial : ℝ) /\n        (Real.sqrt (m.factorial : ℝ) * Real.sqrt (n.factorial : ℝ)) : ℝ) : ℂ) *\n      (if p = i + j ∧ q = m - i + (n - j) then 1 else 0)\n\nnoncomputable def FockBeamSplitterTarget.outputAmplitude {N : ℕ}\n    (ψ φ : Fin (N + 1) → ℂ) (p q : ℕ) : ℂ :=\n  ∑ m : Fin (N + 1), ∑ n : Fin (N + 1),\n    (ψ m * φ n) * FockBeamSplitterTarget.fockAmplitude m.val n.val p q\n\n-- Partial trace over the second mode. The amplitudes vanish for q > 2 * N.\nnoncomputable def FockBeamSplitterTarget.state {N : ℕ} (ψ φ : Fin (N + 1) → ℂ) :\n    Matrix (Fin (2 * N + 1)) (Fin (2 * N + 1)) ℂ :=\n  fun p p' => ∑' q : ℕ, FockBeamSplitterTarget.outputAmplitude ψ φ p.val q *\n    (starRingEnd ℂ) (FockBeamSplitterTarget.outputAmplitude ψ φ p'.val q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Wigner function is the linear combination of the Fock transition kernels of Eq. (48) with coefficients $A_{mn}$.",
+      "id": "fock-wigner-kernel",
+      "lean_fragment": "noncomputable def FockBeamSplitterTarget.genLaguerre (k m : ℕ) (x : ℝ) : ℝ :=\n  ∑ i ∈ Finset.range (m + 1), (-1 : ℝ) ^ i * ((m + k).choose (m - i) : ℝ) *\n    x ^ i / (i.factorial : ℝ)\n\nnoncomputable def FockBeamSplitterTarget.wignerFockUpper (m n : ℕ) (α : ℂ) : ℂ :=\n  ((2 / Real.pi * (-1 : ℝ) ^ m * Real.sqrt ((m.factorial : ℝ) / (n.factorial : ℝ))) : ℂ) *\n    (2 * α) ^ (n - m) * (FockBeamSplitterTarget.genLaguerre (n - m) m (4 * ‖α‖ ^ 2) : ℂ) *\n    (Real.exp (-2 * ‖α‖ ^ 2) : ℂ)\n\nnoncomputable def FockBeamSplitterTarget.wignerFock (m n : ℕ) (α : ℂ) : ℂ :=\n  if m ≤ n then FockBeamSplitterTarget.wignerFockUpper m n α\n  else (starRingEnd ℂ) (FockBeamSplitterTarget.wignerFockUpper n m α)\n\nnoncomputable def FockBeamSplitterTarget.wigner {K : ℕ}\n    (A : Matrix (Fin (K + 1)) (Fin (K + 1)) ℂ) (α : ℂ) : ℂ :=\n  ∑ m, ∑ n, A m n * FockBeamSplitterTarget.wignerFock m.val n.val α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On those levels a Wigner-positive state is a positive semidefinite matrix $A$ of trace one with $W_A(\\alpha)\\ge 0$ for every $\\alpha\\in\\mathbb C$.",
+      "id": "wigner-positive-density",
+      "lean_fragment": "noncomputable def FockBeamSplitterTarget.wps (K : ℕ) : Set (Matrix (Fin (K + 1)) (Fin (K + 1)) ℂ) :=\n  {A | A.PosSemidef ∧ A.trace = 1 ∧ ∀ α, 0 ≤ FockBeamSplitterTarget.wigner A α}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Extremality means that if $\\sigma=(X+Y)/2$ for two such states, then $X=Y=\\sigma$.",
+      "id": "midpoint-extremality",
+      "lean_fragment": "def FockBeamSplitterTarget.isExtreme (K : ℕ)\n    (σ : Matrix (Fin (K + 1)) (Fin (K + 1)) ℂ) : Prop :=\n  σ ∈ FockBeamSplitterTarget.wps K ∧\n    ∀ x ∈ FockBeamSplitterTarget.wps K, ∀ y ∈ FockBeamSplitterTarget.wps K,\n      σ = (1 / 2 : ℝ) • (x + y) → x = σ ∧ y = σ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Positivity forces any endpoints of a decomposition of a state supported on levels $0,\\ldots,2N$ to have that same support bound, so the finite matrix condition expresses extremality in the full set.",
+      "id": "finite-to-full-scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ φ : Fin (N + 1) → ℂ),\n    (∑ i, ‖ψ i‖ ^ 2) = 1 → (∑ i, ‖φ i‖ ^ 2) = 1 →\n    FockBeamSplitterTarget.isExtreme (2 * N) (FockBeamSplitterTarget.state ψ φ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9ff52eb41ee8c3eec0cf6845a4f73e058615eac9",
+  "reading": {
+    "en": {
+      "contribution": "The target represents the pure inputs by normalized finite complex vectors, applies the balanced splitter and traces out the second mode. It tests midpoint extremality on the supported face of the full Wigner-positive state set.",
+      "credit": "Zacharie Van Herstraeten, Jack Davis, Nuno C. Dias, João N. Prata, Nicolas J. Cerf and Ulysse Chabaud pose the question in Section 6 of arXiv:2512.14831v3. The pinned TrureTuring declaration provides the finite-Fock refutation.",
+      "motivation": "The paper proves extremality for pairs of Fock basis inputs and asks whether it persists for arbitrary finite superpositions. The answer constrains which balanced outputs construct extreme Wigner-positive states.",
+      "statement": "Let $|\\psi\\rangle$ and $|\\phi\\rangle$ be any two normalized pure states of a single bosonic mode with finite Fock support. Mix them on a balanced beam splitter of transmissivity $1/2$ and discard the second output mode. Is the reduced state\n$$\n\\sigma(\\psi,\\phi)=\\operatorname{Tr}_2\\!\\left[\n  U_{1/2}\\bigl(|\\psi\\rangle\\!\\langle\\psi|\\otimes|\\phi\\rangle\\!\\langle\\phi|\\bigr)U_{1/2}^{\\dagger}\n\\right]\n$$\nan extreme point of the convex set of single-mode density operators whose Wigner functions are everywhere non-negative?",
+      "title": "Extremality of balanced beam-splitter states from finite Fock support"
+    },
+    "zh": {
+      "contribution": "形式化用归一化有限复向量表示两个纯输入，应用平衡分束旋转并对第二模式取偏迹，再在有限 Fock 支撑确定的面内检验中点极端性。",
+      "credit": "Zacharie Van Herstraeten、Jack Davis、Nuno C. Dias、João N. Prata、Nicolas J. Cerf 和 Ulysse Chabaud 在 arXiv:2512.14831v3 第 6 节提出原题。固定的 TrureTuring 声明给出有限 Fock 全称命题的否证。",
+      "motivation": "论文证明两个 Fock 基态的平衡分束输出具有极端性，继而追问结论能否推广到任意有限叠加态。答案限定了哪些分束输出可用于构造极端 Wigner 非负态。",
+      "statement": "任取单个玻色模式中两个归一化且具有有限 Fock 支撑的纯态 $|\\psi\\rangle$ 和 $|\\phi\\rangle$。用透射率为 $1/2$ 的平衡分束器混合这两个纯态，再对第二输出模式取偏迹。所得约化态\n$$\n\\sigma(\\psi,\\phi)=\\operatorname{Tr}_2\\!\\left[\n  U_{1/2}\\bigl(|\\psi\\rangle\\!\\langle\\psi|\\otimes|\\phi\\rangle\\!\\langle\\phi|\\bigr)U_{1/2}^{\\dagger}\n\\right]\n$$\n是否总是单模 Wigner 函数处处非负的密度算子所构成凸集的极端点？",
+      "title": "有限 Fock 支撑的纯态经平衡分束后的极端性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042451-F51E-FiniteFockBeamSplitterExtremality",
+  "review_scope": {
+    "boundary_cases": "The vacuum is allowed at N = 0 and shorter supports may be zero padded. Wigner zeros and singular PSD matrices are allowed. Second-mode occupations above 2N have vanishing amplitudes.",
+    "correspondence": {
+      "conclusion": "The positive universal target asserts that each reduced output is a Wigner-positive density with only trivial midpoint decompositions in the full Wigner-positive density set.",
+      "correspondence": "Number conservation bounds the output by 2N. Lemma 2 and Eq. (9) reduce full-set extremality to extremality there. Second-mode parity reverses the angle and acts bijectively on the admissible input pairs.",
+      "definitions": "Definition 1 specifies the balanced beam splitter and second-mode partial trace. Definition 2 supplies midpoint extremality. Eqs. (12) and (48) give the Wigner matrix expansion and kernels.",
+      "hypotheses": "The inputs are independently normalized at a common natural cutoff. Endpoints are trace-one PSD matrices whose Wigner functions are nonnegative at every complex phase-space point.",
+      "reviewer": "site-review-c_v9QokVMAJLyv_rp7Fz8UzdydAkxORiWLnl-CULAZM",
+      "scope": "Theorem 4 proves the two Fock basis input case. The squeezed-vacuum observation removes the finite-support condition. The fixed TrureTuring theorem refutes the universal finite-input statement.",
+      "source_statement": "Section 6, PDF page 15, asks whether every balanced beam-splitter output from two finite Fock-supported pure kets is an extreme Wigner-positive state. Section 3.1.2, page 7, also asks about the full-set case."
+    },
+    "dependencies": "The correspondence uses Table 1, Definitions 1 and 2, Lemmas 1 and 2, Eqs. (9), (12) and (48), and the balanced Fock binomial expansion. The target uses Mathlib for the finite encoding.",
+    "domains": "Natural cutoffs, complex input vectors on Fin (N + 1), one surviving bosonic mode and arbitrary complex phase-space points. Endpoints and outputs are represented on Fin (2 * N + 1).",
+    "nonvacuity": "Every input space contains the normalized vacuum and each supported Wigner-positive set contains the vacuum projector. A member always has its self-pair midpoint representation.",
+    "preparer": "site-publication-9ff52eb41ee8c3eec0cf6845a4f73e058615eac9",
+    "reviewer": "site-review-c_v9QokVMAJLyv_rp7Fz8UzdydAkxORiWLnl-CULAZM",
+    "source_sha256": "a02b7bfed92dad315e7b65ef13e683aadceb8b4b1a644d3327bd8f636ef2fa65",
+    "target_digest": "08706a62b4ca93efcb00e975d2abff235e7671d6cc0884ec4a65ca0c79d50329"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zacharie Van Herstraeten",
+      "Jack Davis",
+      "Nuno C. Dias",
+      "João N. Prata",
+      "Nicolas J. Cerf",
+      "Ulysse Chabaud"
+    ],
+    "locator": "arXiv:2512.14831v3, §6, printed and PDF p. 15, right column, the paragraph beginning “Our findings reveal” and the sentence posing the open problem. Definitions 1 and 2 on p. 4, Lemma 2 and Eq. (9) on p. 5, and Eq. (48) on p. 18 specify the output, extremality and Wigner kernel.",
+    "path": "README.md",
+    "prior_credit": "The six authors pose the finite-Fock question in §6. Their Theorem 4 proves extremality for pairs of Fock basis vectors, and §6 gives a squeezed-vacuum example when the finite-support assumption is dropped. TrureTuring refutes the finite-Fock universal claim in its fixed result declaration using two normalized superpositions of levels 0 and 2.",
+    "revision": "9ff52eb41ee8c3eec0cf6845a4f73e058615eac9",
+    "sha256": "a02b7bfed92dad315e7b65ef13e683aadceb8b4b1a644d3327bd8f636ef2fa65"
+  },
+  "source_digest": "a02b7bfed92dad315e7b65ef13e683aadceb8b4b1a644d3327bd8f636ef2fa65",
+  "sources": {
+    "README.md": {
+      "sha256": "a02b7bfed92dad315e7b65ef13e683aadceb8b4b1a644d3327bd8f636ef2fa65"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Matrix\n\nnoncomputable def FockBeamSplitterTarget.genLaguerre (k m : ℕ) (x : ℝ) : ℝ :=\n  ∑ i ∈ Finset.range (m + 1), (-1 : ℝ) ^ i * ((m + k).choose (m - i) : ℝ) *\n    x ^ i / (i.factorial : ℝ)\n\nnoncomputable def FockBeamSplitterTarget.wignerFockUpper (m n : ℕ) (α : ℂ) : ℂ :=\n  ((2 / Real.pi * (-1 : ℝ) ^ m * Real.sqrt ((m.factorial : ℝ) / (n.factorial : ℝ))) : ℂ) *\n    (2 * α) ^ (n - m) * (FockBeamSplitterTarget.genLaguerre (n - m) m (4 * ‖α‖ ^ 2) : ℂ) *\n    (Real.exp (-2 * ‖α‖ ^ 2) : ℂ)\n\nnoncomputable def FockBeamSplitterTarget.wignerFock (m n : ℕ) (α : ℂ) : ℂ :=\n  if m ≤ n then FockBeamSplitterTarget.wignerFockUpper m n α\n  else (starRingEnd ℂ) (FockBeamSplitterTarget.wignerFockUpper n m α)\n\nnoncomputable def FockBeamSplitterTarget.wigner {K : ℕ}\n    (A : Matrix (Fin (K + 1)) (Fin (K + 1)) ℂ) (α : ℂ) : ℂ :=\n  ∑ m, ∑ n, A m n * FockBeamSplitterTarget.wignerFock m.val n.val α\n\nnoncomputable def FockBeamSplitterTarget.wps (K : ℕ) : Set (Matrix (Fin (K + 1)) (Fin (K + 1)) ℂ) :=\n  {A | A.PosSemidef ∧ A.trace = 1 ∧ ∀ α, 0 ≤ FockBeamSplitterTarget.wigner A α}\n\ndef FockBeamSplitterTarget.isExtreme (K : ℕ)\n    (σ : Matrix (Fin (K + 1)) (Fin (K + 1)) ℂ) : Prop :=\n  σ ∈ FockBeamSplitterTarget.wps K ∧\n    ∀ x ∈ FockBeamSplitterTarget.wps K, ∀ y ∈ FockBeamSplitterTarget.wps K,\n      σ = (1 / 2 : ℝ) • (x + y) → x = σ ∧ y = σ\n\n-- Amplitude for output levels p, q from input Fock levels m, n.\nnoncomputable def FockBeamSplitterTarget.fockAmplitude (m n p q : ℕ) : ℂ :=\n  let t := Real.sqrt (1 / 2)\n  let r := Real.sqrt (1 / 2)\n  ∑ i : Fin (m + 1), ∑ j : Fin (n + 1),\n    (((m.choose i : ℝ) * (n.choose j : ℝ) * t ^ (i : ℕ) * r ^ (m - i) *\n        (-r) ^ (j : ℕ) * t ^ (n - j) *\n        Real.sqrt ((i + j : ℕ).factorial : ℝ) *\n        Real.sqrt ((m - i + (n - j) : ℕ).factorial : ℝ) /\n        (Real.sqrt (m.factorial : ℝ) * Real.sqrt (n.factorial : ℝ)) : ℝ) : ℂ) *\n      (if p = i + j ∧ q = m - i + (n - j) then 1 else 0)\n\nnoncomputable def FockBeamSplitterTarget.outputAmplitude {N : ℕ}\n    (ψ φ : Fin (N + 1) → ℂ) (p q : ℕ) : ℂ :=\n  ∑ m : Fin (N + 1), ∑ n : Fin (N + 1),\n    (ψ m * φ n) * FockBeamSplitterTarget.fockAmplitude m.val n.val p q\n\n-- Partial trace over the second mode. The amplitudes vanish for q > 2 * N.\nnoncomputable def FockBeamSplitterTarget.state {N : ℕ} (ψ φ : Fin (N + 1) → ℂ) :\n    Matrix (Fin (2 * N + 1)) (Fin (2 * N + 1)) ℂ :=\n  fun p p' => ∑' q : ℕ, FockBeamSplitterTarget.outputAmplitude ψ φ p.val q *\n    (starRingEnd ℂ) (FockBeamSplitterTarget.outputAmplitude ψ φ p'.val q)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ψ φ : Fin (N + 1) → ℂ),\n    (∑ i, ‖ψ i‖ ^ 2) = 1 → (∑ i, ‖φ i‖ ^ 2) = 1 →\n    FockBeamSplitterTarget.isExtreme (2 * N) (FockBeamSplitterTarget.state ψ φ)\n",
+    "state": "preparing",
+    "target_digest": "08706a62b4ca93efcb00e975d2abff235e7671d6cc0884ec4a65ca0c79d50329"
+  },
+  "target_id": "proposition"
+}
